@@ -5,5 +5,10 @@ authors = [""]
 edition = "2021"
 publish = false
 
+[features]
+default = ["solana-v3"]
+solana-v3 = ["anchor-lang/solana-v3"]
+solana-v4 = ["anchor-lang/solana-v4"]
+
 [dependencies]
-anchor-lang = "1.2.2"
+anchor-lang = { version = "1.2.2", default-features = false }

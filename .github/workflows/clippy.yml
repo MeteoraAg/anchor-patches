@@ -13,7 +13,7 @@ concurrency:
 # The runner and every action used more than once are YAML anchors (`&name`), set where
 # they're first used and reused with `*name`. Bump them there.
 jobs:
-  # Rust 1.85.0 is the toolchain of mercurial-vault and dynamic-staking, which build this crate
+  # Rust 1.89.0 is the minimum toolchain required by anchor-lang 1.2.2
   clippy:
     name: Clippy
     runs-on: &runner ubuntu-26.04
@@ -24,7 +24,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (2026-10-16)
         with:
-          toolchain: 1.85.0
+          toolchain: 1.89.0
           components: clippy
 
       - name: Cache Rust
